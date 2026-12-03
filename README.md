@@ -9,3 +9,5 @@ I'm an independent developer. I help small teams check that the order a customer
 **A job you can try.** A quote says 10 units. The floor signs off on 8. What should appear on the invoice if accounts imports the file twice? My runnable example uses fictional orders and shows which rows need a decision. [Try the order check](https://gist.github.com/yangchaoxin-shawn/468fdde714dfd6e4943b8aa6b55fff9e#file-order_handoff_example-py).
 
 If you're dealing with something similar, you can leave the names of the tools involved in a comment on [my work samples](https://gist.github.com/yangchaoxin-shawn/468fdde714dfd6e4943b8aa6b55fff9e). Please keep customer and order details private.
+
+**For frame shops.** I checked three Bella Moulding price files against the manufacturer's catalogue and found three obsolete samples and one moulding listed under a different item number. [Check the four sample labels](samples/bella-wall-sample-check.md).
