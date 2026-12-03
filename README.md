@@ -11,3 +11,5 @@ I'm an independent developer. I help small teams check that the order a customer
 If you're dealing with something similar, you can leave the names of the tools involved in a comment on [my work samples](https://gist.github.com/yangchaoxin-shawn/468fdde714dfd6e4943b8aa6b55fff9e). Please keep customer and order details private.
 
 **For frame shops.** I checked three Bella Moulding price files against the manufacturer's catalogue and found three obsolete samples and one moulding listed under a different item number. [Check the four sample labels](samples/bella-wall-sample-check.md).
+
+**Checking old framing quotes · £35 for up to three jobs.** See how I traced a two-metre moulding line through three supplier files, and what I would confirm before changing a customer's price. [See the worked example and request a check](samples/framing-quote-reconciliation.md).
