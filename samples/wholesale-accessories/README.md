@@ -10,6 +10,6 @@ Three styles appear once each in the lookbook and once on the wholesale sheet. T
 
 €45 covers a digital wholesale sheet for up to five styles, using the photographs, codes, prices and order terms you approve. You receive the PDF, a browser-editable source for updating wholesale prices and one round of corrections. I check the exported file against the supplied list for missing or repeated styles. We agree the delivery date before starting.
 
-[Ask about a five-style trial](mailto:yangchaoxin1221@gmail.com?subject=Five-style%20wholesale%20sheet). The number of styles, intended buyer and deadline are enough for a first note.
+[Ask about the trial on GitHub](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/issues/new?title=Five-style%20wholesale%20sheet). Tell me how many styles you have and when you need the sheet. I can confirm scope and timing in the same thread. For private prices, photos or buyer details, [email me](mailto:yangchaoxin1221@gmail.com?subject=Five-style%20wholesale%20sheet).
 
 Photographs courtesy of the Cleveland Museum of Art, Open Access. [Comb](https://www.clevelandart.org/art/1981.49) · [Necklace](https://www.clevelandart.org/art/1964.35) · [Buckle](https://www.clevelandart.org/art/1947.610).
