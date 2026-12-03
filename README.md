@@ -13,3 +13,5 @@ If you're dealing with something similar, you can leave the names of the tools i
 **For frame shops.** I checked three Bella Moulding price files against the manufacturer's catalogue and found three obsolete samples and one moulding listed under a different item number. [Check the four sample labels](samples/bella-wall-sample-check.md).
 
 **Checking old framing quotes · £35 for up to three jobs.** See how I traced a two-metre moulding line through three supplier files, and what I would confirm before changing a customer's price. [See the worked example and request a check](samples/framing-quote-reconciliation.md).
+
+**Wholesale materials for small brands.** See a three-style accessories lookbook and matching wholesale sheet, including a file you can reprice yourself. [View the samples and five-style trial](samples/wholesale-accessories/).
