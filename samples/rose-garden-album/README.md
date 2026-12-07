@@ -8,6 +8,8 @@ An independent album layout study by Shawn Yang, using public-domain White House
 
 ![Family portrait and the newlyweds’ first dance](03-east-room.jpg)
 
+**For photography studios.** I offer a US$24 trial for three spreads from up to 12 photos you select. It includes one revision and three full-resolution RGB JPEGs sized to your lab’s template. You handle client approval and printing. To check fit, [email Shawn](mailto:yangchaoxin1221@gmail.com?subject=Three-spread%20album%20trial) with the lab, album size and due date. We can agree on the layout and a private way to share the photos before you send any images.
+
 ## Production details
 
 Each spread is a full-resolution 3600 × 1800 px sRGB JPEG, sized for a 12 × 6 in layflat spread at 300 ppi. The photographs keep their original proportions. A clear strip along the centre keeps every face and caption off the fold. The kitchen photograph is only 600 pixels wide, so it appears as a small inset. These files use trim dimensions. A printer’s template, bleed allowance and colour profile would be checked for a particular order.
