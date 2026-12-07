@@ -17,3 +17,5 @@ If you're dealing with something similar, you can leave the names of the tools i
 **Checking old framing quotes · £35 for up to three jobs.** See how I traced a two-metre moulding line through three supplier files, and what I would confirm before changing a customer's price. [See the worked example and request a check](samples/framing-quote-reconciliation.md).
 
 **Wholesale materials for small brands.** See a three-style accessories lookbook and matching wholesale sheet, including a file you can reprice yourself. [View the samples and five-style trial](samples/wholesale-accessories/).
+
+**For furniture retailers.** I compared 19 manufacturer codes with two retail chair listings. See the 16 prices that matched and the three finishes I would set aside for the buyer. [Read the price check and see the US$35 pilot](samples/furniture-price-list-check.md).
