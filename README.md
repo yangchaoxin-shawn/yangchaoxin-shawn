@@ -2,7 +2,7 @@
 
 I'm an independent developer based in China (UTC+8). I help shop owners check which items and prices reach the cart, and I build sites owners can update themselves.
 
-**Have a project?** [Describe it on GitHub](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/issues/new?template=project-enquiry.yml) or [email me](mailto:yangchaoxin1221@gmail.com?subject=Project%20enquiry). One example of what happens today and what you need instead is enough for me to scope a first job.
+**Have a project?** [Send me a private project enquiry](https://agenticweb.tools/f/CEXnuc9tCD) (no account needed), [describe it publicly on GitHub](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/issues/new?template=project-enquiry.yml) or [email me](mailto:yangchaoxin1221@gmail.com?subject=Project%20enquiry). One example of what happens today and what you need instead is enough for me to scope a first job.
 
 **Shopify cart testing.** On a theme preview, the mobile add-to-cart button dropped a $29 torch from a $129 inflator order. I reported it, the maintainer fixed it, and I retested the $158 cart on mobile and desktop. [My before-and-after check](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7300993858) · [The maintainer’s reply](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7407393129).
 
