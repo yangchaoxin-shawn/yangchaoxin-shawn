@@ -21,3 +21,5 @@ If you're dealing with something similar, you can leave the names of the tools i
 **Wholesale materials for small brands.** See a three-style accessories lookbook and matching wholesale sheet, including a file you can reprice yourself. [View the samples and five-style trial](samples/wholesale-accessories/).
 
 **For furniture retailers.** I compared 19 manufacturer codes with two retail chair listings. See the 16 prices that matched and the three finishes I would set aside for the buyer. [Read the price check and see the US$35 pilot](samples/furniture-price-list-check.md).
+
+**For print shops.** Two files can have the same dimensions and show different artwork. [Try the poster file check with four example variants](samples/print-variant-check/).
