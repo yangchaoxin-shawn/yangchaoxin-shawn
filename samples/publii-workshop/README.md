@@ -8,7 +8,7 @@ I restored the site backup into a second folder, changed the class from 10:00 to
 | --- | --- |
 | ![Workshop page showing 10:00 and two booking links](before.png) | ![Workshop page showing 11:00 and the same booking links](after.png) |
 
-If you run workshops and want to keep your current booking service, [send me your class page](mailto:yangchaoxin1221@gmail.com?subject=Workshop%20page%20enquiry). Tell me one thing you wish you could update yourself. I can check the page and give you a price for that change.
+[Get a quote for your workshop page](https://agenticweb.tools/f/CEXnuc9tCD) or [email me](mailto:yangchaoxin1221@gmail.com?subject=Workshop%20page%20enquiry). Send your public class page and one thing you want to update yourself, such as a date or a booking link. I can then tell you what I can change and give you a fixed price.
 
 ## Try the ready-made page
 
