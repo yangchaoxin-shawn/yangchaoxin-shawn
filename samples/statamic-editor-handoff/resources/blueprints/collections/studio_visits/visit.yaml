@@ -1,0 +1,25 @@
+title: Studio visit
+tabs:
+  main:
+    display: Visit
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Visit name
+              validate: required
+          -
+            handle: introduction
+            field:
+              type: textarea
+              display: Visitor introduction
+              validate: required
+          -
+            handle: hours
+            field:
+              type: text
+              display: Opening hours
+              validate: required

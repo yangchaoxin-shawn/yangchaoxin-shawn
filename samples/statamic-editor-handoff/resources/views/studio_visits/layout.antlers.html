@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title | entities }} · Paper Room</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #faf7ef; color: #262c28; font: 1.1rem/1.6 Georgia, serif; }
+    main { width: min(40rem, 100%); margin: 0 auto; padding: clamp(1.5rem, 6vw, 4rem) 1.5rem; }
+    header { border-bottom: 2px solid #37624e; padding-bottom: .8rem; color: #375743; font-family: system-ui, sans-serif; }
+    h1 { margin: 1.2em 0 .3em; font-size: clamp(2.7rem, 8vw, 4.8rem); line-height: 1.05; }
+    p { max-width: 37em; }
+    dl { margin-top: 2rem; border-top: 1px solid #bbb8aa; padding-top: 1rem; }
+    dt { font: 600 .9rem/1.5 system-ui, sans-serif; }
+    dd { margin: .2rem 0; }
+  </style>
+</head>
+<body><main>
+  <header>Paper Room Bindery</header>
+  {{ template_content }}
+</main></body>
+</html>

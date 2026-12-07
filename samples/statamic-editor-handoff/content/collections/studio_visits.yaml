@@ -1,0 +1,4 @@
+title: Studio visits
+route: '/studio-visits/{slug}'
+template: studio_visits/show
+layout: studio_visits/layout
