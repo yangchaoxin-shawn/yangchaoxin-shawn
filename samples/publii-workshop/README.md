@@ -8,6 +8,8 @@ I restored the site backup into a second folder, changed the class from 10:00 to
 | --- | --- |
 | ![Workshop page showing 10:00 and two booking links](before.png) | ![Workshop page showing 11:00 and the same booking links](after.png) |
 
+If you run workshops and want to keep your current booking service, [send me your class page](mailto:yangchaoxin1221@gmail.com?subject=Workshop%20page%20enquiry). Tell me one thing you wish you could update yourself. I can check the page and give you a price for that change.
+
 ## Try the edit in Publii
 
 In a test site, create a page named **Workshops**, select the Markdown editor, and paste these two paragraphs.
