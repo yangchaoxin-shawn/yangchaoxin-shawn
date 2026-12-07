@@ -4,7 +4,7 @@ I'm an independent developer based in China (UTC+8). I help shop owners check wh
 
 **Shopify cart testing.** On a theme preview, the mobile add-to-cart button dropped a $29 torch from a $129 inflator order. I reported it, the maintainer fixed it, and I retested the $158 cart on mobile and desktop. [My before-and-after check](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7300993858) · [The maintainer’s reply](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7407393129).
 
-**An editable workshop website.** In this sample, I changed a class time and checked that the private and corporate booking links still led to the right places. [Compare the two previews and try the edit](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/tree/main/samples/publii-workshop).
+**An editable workshop website.** In this sample, I changed a class time and checked that the group and individual booking links kept their original addresses. [Compare the two previews and try the edit](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/tree/main/samples/publii-workshop).
 
 **Have a project?** [Email me](mailto:yangchaoxin1221@gmail.com?subject=Project%20enquiry) with the public page or a short description of what happens and what you expect. Please leave out customer details. I can scope a small first job from one example.
 
