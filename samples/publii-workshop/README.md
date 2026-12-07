@@ -10,7 +10,17 @@ I restored the site backup into a second folder, changed the class from 10:00 to
 
 If you run workshops and want to keep your current booking service, [send me your class page](mailto:yangchaoxin1221@gmail.com?subject=Workshop%20page%20enquiry). Tell me one thing you wish you could update yourself. I can check the page and give you a price for that change.
 
-## Try the edit in Publii
+## Try the ready-made page
+
+[Download the sample workshop for Publii (50 KB)](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/raw/refs/heads/main/samples/publii-workshop/workshop-trial.tar)
+
+1. In Publii, choose **Add new website → Install from backup** and select the downloaded file. Give the sample a new, unused name so your own site stays separate.
+2. In the new site's **Settings**, choose the included **Simple** theme from your Publii installation and save.
+3. Open **Pages → Workshops**, change **10:00** to **11:00**, then save and preview. Copy the two booking link addresses. One should end in `/book/group` and the other in `/book/individual`. They point to example.org for this exercise.
+
+The download contains one fictional page. You can try the edit locally without a hosting account. [Publii’s illustrated backup guide](https://getpublii.com/docs/website-backups.html)
+
+## Build the same example yourself
 
 In a test site, create a page named **Workshops**, select the Markdown editor, and paste these two paragraphs.
 
