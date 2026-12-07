@@ -1,0 +1,14 @@
+name: Project enquiry
+description: Ask Chaoxin about a small piece of development or testing work.
+body:
+  - type: markdown
+    attributes:
+      value: "This conversation will be public. Please leave out customer records, private store links and login details."
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would you like to change?
+      description: A sentence about what happens today and what you need instead is enough. Include a public example if you have one.
+      placeholder: "Our customers can pick a bag size and grind, but changing the size sometimes clears the grind selection. We want both choices to reach the cart."
+    validations:
+      required: true
