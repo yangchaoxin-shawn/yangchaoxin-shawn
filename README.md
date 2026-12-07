@@ -1,12 +1,12 @@
 # Chaoxin Yang
 
-I'm an independent developer. I build sites that owners can update themselves and check that orders reach the warehouse and accounts team correctly.
+I'm an independent developer based in China (UTC+8). I help shop owners check which items and prices reach the cart, and I build sites owners can update themselves.
 
-For a project quote, email [yangchaoxin1221@gmail.com](mailto:yangchaoxin1221@gmail.com?subject=Project%20enquiry). Tell me what happened and what you expected. One example is enough to start.
+**Shopify cart testing.** On a theme preview, the mobile add-to-cart button dropped a $29 torch from a $129 inflator order. I reported it, the maintainer fixed it, and I retested the $158 cart on mobile and desktop. [My before-and-after check](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7300993858) · [The maintainer’s reply](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7407393129).
 
-**A real cart fix.** In a Shopify theme preview, a shopper selected a $29 accessory. The mobile cart dropped it. The maintainer fixed the issue, and I checked the cart again on mobile and desktop. Both showed the two items and the correct $158 subtotal. [See the report, fix and retest](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7300993858).
+**An editable workshop website.** In this sample, I changed a class time and checked that the private and corporate booking links still led to the right places. [Compare the two previews and try the edit](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/tree/main/samples/publii-workshop).
 
-**Can I change my class time myself?** I restored a sample workshop site, changed one class time and checked both booking links. [See the two previews and try the edit in Publii](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/tree/main/samples/publii-workshop).
+**Have a project?** [Email me](mailto:yangchaoxin1221@gmail.com?subject=Project%20enquiry) with the public page or a short description of what happens and what you expect. Please leave out customer details. I can scope a small first job from one example.
 
 **Single-product cart check · US$45.** Send the public product or shareable preview link, the variant, and one add-on you want checked. I compare the agreed prices and quantities with the actual cart in Chrome at 390 and 1440 pixels. I check the regular and sticky buttons where both exist. Within three days of agreeing the scope, you get a screenshot report with expected and observed results, steps to reproduce any mismatch, and one round of report corrections. Testing ends at the cart before payment. [Email me the product link and expected subtotal](mailto:yangchaoxin1221@gmail.com?subject=Shopify%20cart%20check). If you prefer to discuss a public storefront on GitHub, [open an issue](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/issues/new?title=Shopify%20cart%20check).
 
