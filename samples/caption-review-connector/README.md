@@ -2,6 +2,10 @@
 
 An independent MCP Apps proof of concept for reviewing a social caption inside a chat. A fictional pottery studio supplies campaign facts. The connector returns a pending job, then shows the draft. Clicking Confirm review records one receipt. Retrying returns the same receipt.
 
+![A sample caption ready for review in the local browser host](browser-review.png)
+
+I ran the browser flow in Chrome at 920 and 390 pixels. Both runs loaded the queued state, showed the preview after a progress check, and produced a review receipt after confirmation. The MCP acceptance test also checks repeated confirmation.
+
 ## Run the preview
 
 Requires Node.js 24.
