@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caption review connector</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;background:#f4f2ed;color:#212b25;font-family:system-ui,sans-serif}
+main{max-width:740px;margin:auto;padding:24px}
+h1{font:normal 36px Georgia,serif;margin:0}
+p{line-height:1.6}
+iframe{border:0;width:100%;height:460px;display:block}
+</style>
+<main>
+  <h1>Caption review connector</h1>
+  <p>Local MCP Apps host with a fictional workshop brief. Review the caption before any publishing step.</p>
+  <p id="host-error" role="alert"></p>
+  <iframe id="widget" title="Caption review" sandbox="allow-scripts"></iframe>
+</main>
+<script type="module">
+const frame = document.querySelector("#widget");
+const error = document.querySelector("#host-error");
+let rpcId = 0;
+let firstResult;
+
+async function rpc(method, params) {
+  const response = await fetch("/mcp", {
+    method: "POST",
+    headers: { accept: "application/json, text/event-stream", "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: ++rpcId, method, params }),
+  });
+  const result = await response.json();
+  if (!response.ok || result.error) throw new Error(result.error?.message ?? "MCP request failed.");
+  return result.result;
+}
+
+function send(payload) {
+  frame.contentWindow.postMessage({ jsonrpc: "2.0", ...payload }, "*");
+}
+
+window.addEventListener("message", async ({ source, data }) => {
+  if (source !== frame.contentWindow || data?.jsonrpc !== "2.0") return;
+  const { method, id, params } = data;
+  try {
+    if (method === "ui/initialize") {
+      send({ id, result: {
+        protocolVersion: params.protocolVersion,
+        hostInfo: { name: "Local caption review host", version: "1.0.0" },
+        hostCapabilities: {},
+        hostContext: { theme: "light", displayMode: "inline", availableDisplayModes: ["inline"] },
+      } });
+    }
+    if (method === "ui/notifications/initialized") {
+      send({ method: "ui/notifications/tool-result", params: firstResult });
+    }
+    if (method === "tools/call") {
+      send({ id, result: await rpc(method, params) });
+    }
+  } catch (cause) {
+    if (id !== undefined) send({ id, error: { code: -32603, message: cause.message } });
+  }
+});
+
+try {
+  await rpc("initialize", { protocolVersion: "2025-11-25", capabilities: {},
+    clientInfo: { name: "caption browser preview", version: "1.0.0" } });
+  const { tools } = await rpc("tools/list", {});
+  const tool = tools.find(({ name }) => name === "start_caption_preview");
+  const widget = await rpc("resources/read", { uri: tool._meta.ui.resourceUri });
+  firstResult = await rpc("tools/call", { name: tool.name, arguments: {
+    title: "Saturday pottery workshop", channel: "Instagram",
+    facts: "Make a hand-built mug on Saturday at 11:00. All materials are included. Six places available.",
+  } });
+  frame.srcdoc = widget.contents[0].text;
+} catch (cause) {
+  error.textContent = cause.message;
+}
+</script>
+</html>

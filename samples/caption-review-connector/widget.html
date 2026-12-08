@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caption review</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#f4f2ed;color:#212b25}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(16px,4vw,36px)}
+main{max-width:620px;margin:auto;background:#fffdf9;border:1px solid #d9ddcf;border-radius:18px;padding:clamp(20px,5vw,40px)}
+header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+h1{font:normal clamp(27px,5vw,38px)/1.12 Georgia,serif;margin:10px 0 0}
+#channel{color:#526155;font-size:.85rem;font-weight:650}
+#status{display:inline-block;color:#3a573d;background:#ebf2e3;border-radius:80px;padding:7px 11px;font-size:.78rem;font-weight:700}
+#status[data-status=approved]{background:#d9ecd8}
+#caption{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f5ef;border-radius:9px;padding:17px;line-height:1.58;min-height:86px;margin:20px 0}
+button{cursor:pointer;color:#fff;background:#234831;border:1px solid transparent;border-radius:8px;font:inherit;padding:10px 15px}
+button:focus-visible{outline:3px solid #715913;outline-offset:4px}
+button:disabled{opacity:.55}
+#receipt,#error,.note{font-size:.82rem;overflow-wrap:anywhere}
+#receipt:empty,#error:empty{display:none}
+#error{color:#953824}
+.note{margin:18px 0 0;color:#536057}
+</style>
+<main>
+  <header>
+    <div><div id="channel">Caption review</div><h1 id="title">Campaign draft</h1></div>
+    <span id="status" aria-live="polite">Connecting</span>
+  </header>
+  <p id="caption">Waiting for the caption tool.</p>
+  <button type="button" id="refresh" hidden>Check progress</button>
+  <button type="button" id="confirm" hidden>Confirm review</button>
+  <p id="error" role="alert"></p>
+  <p id="receipt" aria-live="polite"></p>
+  <p class="note">Demo preview. Confirmation records a review receipt only.</p>
+</main>
+<!-- widget script -->
+</html>

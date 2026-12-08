@@ -1,0 +1,23 @@
+{
+  "name": "caption-review-connector",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "prestart": "npm run build",
+    "start": "node server.ts",
+    "build": "esbuild widget.ts --bundle --format=iife --minify --outfile=dist/widget.js",
+    "pretest": "npm run build",
+    "test": "node --test flow.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
