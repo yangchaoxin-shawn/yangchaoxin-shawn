@@ -4,7 +4,7 @@ I build websites and business applications for small teams. I can connect a stor
 
 **Have a project?** [Send me a private project enquiry](https://agenticweb.tools/f/CEXnuc9tCD) (no account needed), [describe it publicly on GitHub](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/issues/new?template=project-enquiry.yml) or [email me](mailto:yangchaoxin1221@gmail.com?subject=Project%20enquiry). One example of what happens today and what you need instead is enough for me to scope a first job.
 
-**An editable workshop website.** In this sample, I changed a class time and checked that the group and individual booking links kept their original addresses. [Compare the two previews and try the edit](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/tree/main/samples/publii-workshop). For Statamic, [see what an owner edits and how the published page looks](samples/statamic-editor-handoff/).
+**An editable workshop website.** In this sample, I changed a class time and checked that the group and individual booking links kept their original addresses. [Try changing the time in your browser](https://yangchaoxin-shawn.github.io/yangchaoxin-shawn/) or [see the Publii test and download](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/tree/main/samples/publii-workshop). For Statamic, [see what an owner edits and how the published page looks](samples/statamic-editor-handoff/).
 
 **Review a draft from inside chat.** When users have to switch to your dashboard to check whether a job has finished, I can connect one workflow so they can see its status and review the result in chat. [Try the caption connector sample](samples/caption-review-connector/).
 
