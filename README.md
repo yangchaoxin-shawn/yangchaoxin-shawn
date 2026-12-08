@@ -1,6 +1,6 @@
 # Chaoxin Yang
 
-I design and build websites for small businesses from China (UTC+8). I help workshop owners update their own class pages and keep their booking links working. For shops that take custom orders, I can build an enquiry form that tells the owner which piece the customer is asking about.
+I build websites and business applications for small teams. I can connect a storefront to an existing booking system, move a site to a CMS the owner can edit, or turn a spreadsheet handoff into a workflow the team can track. I work from China (UTC+8).
 
 **Have a project?** [Send me a private project enquiry](https://agenticweb.tools/f/CEXnuc9tCD) (no account needed), [describe it publicly on GitHub](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/issues/new?template=project-enquiry.yml) or [email me](mailto:yangchaoxin1221@gmail.com?subject=Project%20enquiry). One example of what happens today and what you need instead is enough for me to scope a first job.
 
