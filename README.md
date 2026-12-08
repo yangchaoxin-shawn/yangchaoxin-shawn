@@ -6,6 +6,8 @@ I build websites and business applications for small teams. I can connect a stor
 
 **An editable workshop website.** In this sample, I changed a class time and checked that the group and individual booking links kept their original addresses. [Compare the two previews and try the edit](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/tree/main/samples/publii-workshop). For Statamic, [see what an owner edits and how the published page looks](samples/statamic-editor-handoff/).
 
+**Get website enquiries into the tool your team already uses.** Send the current enquiry page and tell me where submissions should go. I can connect one form to one CRM or shared table. We test that a real enquiry reaches the right place, that a retry of the same submission does not create a second entry, and that the team can see a failed transfer. [Ask for a fixed-price quote](https://agenticweb.tools/f/CEXnuc9tCD).
+
 **Shopify cart testing.** On a theme preview, the mobile add-to-cart button dropped a $29 torch from a $129 inflator order. I reported it, the maintainer fixed it, and I retested the $158 cart on mobile and desktop. [My before-and-after check](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7300993858) · [The maintainer’s reply](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7407393129).
 
 **Coffee roasting software.** A roaster saw roughly 400 on screen while the machine showed 200. I suggested checking the units alongside the maintainer’s probe setup advice. The roaster [confirmed it was Fahrenheit and started testing roasts](https://github.com/artisan-roaster-scope/artisan/discussions/2276#discussioncomment-20207532).
