@@ -1,12 +1,12 @@
 # Chaoxin Yang
 
-I'm an independent developer based in China (UTC+8). I help shop owners check which items and prices reach the cart, and I build sites owners can update themselves.
+I design and build websites for small businesses from China (UTC+8). I help workshop owners update their own class pages and keep their booking links working. For shops that take custom orders, I can build an enquiry form that tells the owner which piece the customer is asking about.
 
 **Have a project?** [Send me a private project enquiry](https://agenticweb.tools/f/CEXnuc9tCD) (no account needed), [describe it publicly on GitHub](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/issues/new?template=project-enquiry.yml) or [email me](mailto:yangchaoxin1221@gmail.com?subject=Project%20enquiry). One example of what happens today and what you need instead is enough for me to scope a first job.
 
-**Shopify cart testing.** On a theme preview, the mobile add-to-cart button dropped a $29 torch from a $129 inflator order. I reported it, the maintainer fixed it, and I retested the $158 cart on mobile and desktop. [My before-and-after check](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7300993858) · [The maintainer’s reply](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7407393129).
-
 **An editable workshop website.** In this sample, I changed a class time and checked that the group and individual booking links kept their original addresses. [Compare the two previews and try the edit](https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/tree/main/samples/publii-workshop). For Statamic, [see what an owner edits and how the published page looks](samples/statamic-editor-handoff/).
+
+**Shopify cart testing.** On a theme preview, the mobile add-to-cart button dropped a $29 torch from a $129 inflator order. I reported it, the maintainer fixed it, and I retested the $158 cart on mobile and desktop. [My before-and-after check](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7300993858) · [The maintainer’s reply](https://github.com/lixonic/Siftwell-Shopify-theme/issues/1#issuecomment-7407393129).
 
 **Coffee roasting software.** A roaster saw roughly 400 on screen while the machine showed 200. I suggested checking the units alongside the maintainer’s probe setup advice. The roaster [confirmed it was Fahrenheit and started testing roasts](https://github.com/artisan-roaster-scope/artisan/discussions/2276#discussioncomment-20207532).
 
