@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact form spam filter builder</title>
+<meta name="description" content="Find phrases in contact-form spam and build Gmail or Outlook rules in your browser.">
+<style>
+:root{--ink:#16242f;--mute:#5d7180;--line:#dfe6eb;--bg:#f6f8fa;--acc:#0f6b5c;--warn:#a55a00}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 24px}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 10px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+small{color:var(--mute);font-weight:400}
+textarea,input[type=text]{width:100%;font:14px/1.4 ui-monospace,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px}
+textarea{min-height:130px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{color:var(--ink);font-weight:400;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px;cursor:pointer;user-select:none;background:#fff}
+.chip.on{background:#e3f3ef;border-color:#9fd3c7}
+.chip.hit::after{content:" ✓";color:var(--acc);font-weight:700}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.row input{flex:1}
+button{font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--acc)}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{background:#fff;color:var(--ink);border-color:var(--line)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+pre{white-space:pre-wrap;word-break:break-word;background:#0f1b24;color:#e8f1f5;padding:14px;border-radius:8px;font-size:13px;margin:8px 0}
+ol{padding-left:20px;margin:8px 0}
+.result{font-size:14px;margin-top:8px}
+.bad{color:var(--warn);font-weight:600}
+.ok{color:var(--acc);font-weight:600}
+footer{color:var(--mute);font-size:13px;margin-top:24px}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Contact form spam filter builder</h1>
+<p class="lead">Build a rule for lender and SEO pitches sent through your contact form. The tool processes your text in this browser. Remove names, addresses and other personal details from your samples first.</p>
+
+<section>
+<h2>1. Paste 2–5 junk form messages</h2>
+<textarea id="spam" aria-label="Junk form message samples" placeholder="Hi, we're a small office looking to partner with trades companies. We offer working capital up to $500k..."></textarea>
+<div class="row"><button id="scan">Find spam phrases</button><span class="result" id="scanmsg" role="status"></span></div>
+</section>
+
+<section>
+<h2>2. Phrases to filter on</h2>
+<small>Click to turn on or off. ✓ = found in what you pasted.</small>
+<div class="chips" id="chips"></div>
+<div class="row"><input type="text" id="custom" aria-label="Custom phrase" placeholder="Add your own phrase"><button class="ghost" id="add">Add</button></div>
+<label for="from">Sender of your form notifications <small>(recommended)</small></label>
+<small>Open one junk form email. Copy the address shown next to the sender's name.</small>
+<input type="text" id="from" placeholder="e.g. form-notifications@example.com">
+<div class="result bad" id="fromwarn">Without a sender, the rule can match unrelated mail. Start with a narrow phrase and check your matches before moving anything.</div>
+</section>
+
+<section>
+<h2>3. Check a real customer message</h2>
+<textarea id="real" aria-label="Genuine enquiry sample" placeholder="Paste a redacted enquiry to see whether any selected phrase occurs in it."></textarea>
+<div class="result" id="realres" role="status"></div>
+</section>
+
+<section>
+<h2>4. Your rule</h2>
+<div class="tabs"><button class="on" data-t="gmail">Gmail</button><button data-t="outlook">Outlook</button></div>
+<small>The sample check looks for phrases in the text you pasted. Review the actual matches in your mail app before relying on a rule.</small>
+<div id="out"></div>
+</section>
+
+<footer>These rules organize incoming mail after delivery. Review the label or folder regularly for legitimate enquiries.<br>
+Made by <a href="https://github.com/yangchaoxin-shawn">Shawn Yang</a>, who fixes website forms and booking links.</footer>
+</main>
+<script>
+const BASE=[
+"working capital","line of credit","business funding","funding options","merchant cash advance","cash advance","SBA loan","pre-approved","preapproved","approved for","capital up to","same day funding","business loan","family office","investment opportunity",
+"first page of Google","rank your website","SEO services","backlinks","website audit","redesign your website","increase your traffic","digital marketing agency","lead generation","guest post","outsource",
+"partner with trades","small office","quick question about your website","not interested? reply"
+];
+const st={terms:BASE.map(t=>({t,on:false,hit:false})),tab:"gmail"};
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/\s+/g," ");
+const rx=t=>new RegExp("(^|[^a-z0-9])"+t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z0-9])");
+const has=(txt,t)=>rx(t).test(txt);
+function scan(){
+  const txt=norm($("spam").value);
+  st.terms.forEach(x=>{x.hit=has(txt,x.t);if(x.hit)x.on=true});
+  $("scanmsg").textContent=txt&&!st.terms.some(x=>x.hit)?"No known phrases found. Add a phrase from the junk messages in step 2.":"";
+  render();
+}
+function add(){
+  const v=$("custom").value.replace(/["“”]/g,"").replace(/\s+/g," ").trim();
+  if(!v)return;
+  const ex=st.terms.find(x=>x.t.toLowerCase()===v.toLowerCase());
+  if(ex)ex.on=true;else st.terms.push({t:v,on:true,hit:has(norm($("spam").value),v)});
+  $("custom").value="";render();
+}
+function on(){return st.terms.filter(x=>x.on).map(x=>x.t)}
+function render(){
+  $("chips").innerHTML="";
+  st.terms.forEach(x=>{const c=document.createElement("button");c.type="button";c.className="chip"+(x.on?" on":"")+(x.hit?" hit":"");c.setAttribute("aria-pressed",x.on);c.textContent=x.t;c.onclick=()=>{x.on=!x.on;render();$("chips").children[st.terms.indexOf(x)].focus()};$("chips").appendChild(c)});
+  checkReal();out();
+}
+function checkReal(){
+  const r=norm($("real").value);
+  if(!r){$("realres").innerHTML="";return}
+  const m=on().filter(t=>has(r,t));
+  $("realres").innerHTML=m.length?'<span class="bad">Sample matches:</span> '+m.map(t=>"“"+esc(t)+"”").join(", "):'<span class="ok">No selected phrase found in this sample.</span>';
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+let clip={};
+function cp(k,label){return '<button class="ghost" data-k="'+k+'">'+(label||"Copy")+'</button>'}
+function out(){
+  const t=on(),from=$("from").value.trim();
+  $("fromwarn").style.display=from?"none":"block";
+  if(from&&!/^[^\s<>(){}"@,]+@[^\s<>(){}"@,]+\.[^\s<>(){}"@,]+$/.test(from)){
+    $("out").innerHTML='<p class="bad">Enter a single sender email address, or leave it blank.</p>';return;
+  }
+  if(!t.length){$("out").innerHTML='<small>Turn on at least one phrase.</small>';return}
+  if(st.tab==="gmail"){
+    const phrases=t.map(x=>'"'+x+'"');
+    const q=phrases.length===1?phrases[0]:"{"+phrases.join(" ")+"}";
+    clip={from:from,q:q};
+    $("out").innerHTML=(from?'<label>From</label><pre>'+esc(from)+'</pre>'+cp("from"):"")+
+    '<label>Has the words</label><pre>'+esc(q)+'</pre>'+cp("q")+
+    '<ol><li>In Gmail on a computer, click <b>Show search options</b> (the sliders icon in the search bar).</li><li>Paste '+(from?'the two values above into <b>From</b> and <b>Has the words</b>':'the value above into <b>Has the words</b>')+'. Click <b>Search</b> and review the matches. Refine the phrases if you see legitimate enquiries.</li><li>Reopen <b>Show search options</b> with the same fields and choose <b>Create filter</b>.</li><li>Select <b>Apply the label</b> and choose or create a "Form junk" label. Start with the label alone. When you are happy with the matches, edit the filter and select <b>Skip the Inbox (Archive it)</b>.</li><li>Leave <b>Also apply filter to matching conversations</b> unchecked unless you want to apply it to the existing matches you reviewed. Click <b>Create filter</b> to save.</li></ol>';
+  }else{
+    const list=t.join("\n");
+    clip={from:from,q:list};
+    $("out").innerHTML='<label>Words to add (one per line)</label><pre>'+esc(list)+'</pre>'+cp("q")+
+    '<ol><li>In Outlook on the web, create a mail folder named "Form junk". Then go to <b>Settings → Mail → Rules → Add new rule</b> and name the rule.</li>'+(from?'<li>Add a <b>From</b> condition and select this sender: '+esc(from)+'.</li>':'')+
+    '<li>Add a <b>Message body includes</b> condition. Enter each phrase above separately and press Enter after each one.</li><li>Under <b>Add an action</b>, choose <b>Move to</b> and select the "Form junk" folder. Consider starting with one specific phrase.</li><li>Select <b>Save</b>. Check the folder as new mail arrives and refine the rule if you see genuine enquiries.</li></ol>';
+  }
+  $("out").querySelectorAll("button[data-k]").forEach(b=>b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(clip[b.dataset.k]);b.textContent="Copied"}
+    catch{b.textContent="Select and copy by hand"}
+  });
+}
+$("scan").onclick=scan;$("add").onclick=add;
+$("custom").onkeydown=e=>{if(e.key==="Enter")add()};
+$("real").oninput=checkReal;$("from").oninput=out;
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{st.tab=b.dataset.t;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));out()});
+render();
+</script>
+</body>
+</html>
