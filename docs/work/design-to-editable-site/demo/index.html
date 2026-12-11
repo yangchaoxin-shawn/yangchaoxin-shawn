@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harbour Lane Bakery (demo)</title><meta name="description" content="A small neighbourhood bakery. Sourdough, buns and coffee, six days a week."><meta name="robots" content="noindex,nofollow"><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="stylesheet" href="assets/css/style.css?v&#x3D;2f06ee2a16b3b40fd55118a7c8f69adc"></head><body><p class="demo-strip">Demo project – not a real business</p><header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> <span class="brand-text"><span class="brand-name">Harbour Lane Bakery</span><span class="brand-sub">Bread &amp; coffee since 7 am</span></span></a><nav class="main-nav" aria-label="Main"><ul><li class="active"><a href="index.html">Home</a></li><li><a href="#bakes">Today’s bakes</a></li><li><a href="#order">Order</a></li><li><a href="#visit">Visit</a></li></ul></nav><a class="btn btn-dark header-cta" href="#order">Order for pickup</a> <button type="button" class="nav-burger" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu"><span></span><span></span><span></span></button></div></header><div class="drawer" id="nav-drawer" hidden><div class="drawer-backdrop" data-drawer-close></div><div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu"><div class="drawer-head"><span class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Harbour Lane Bakery</span></span> <button type="button" class="drawer-close" aria-label="Close menu" data-drawer-close>&times;</button></div><nav class="drawer-nav" aria-label="Main"><ul><li class="active"><a href="index.html">Home</a></li><li><a href="#bakes">Today’s bakes</a></li><li><a href="#order">Order</a></li><li><a href="#visit">Visit</a></li></ul></nav><a class="btn btn-dark drawer-btn" href="#order">Order for pickup</a><p class="drawer-hours">Open today 7:00 – 15:00</p></div></div><script>(function () {
+  var drawer = document.getElementById('nav-drawer');
+  var opener = document.querySelector('.nav-burger');
+  if (!drawer || !opener) return;
+  var panel = drawer.querySelector('.drawer-panel');
+  var timer = null;
+  function isOpen() { return !drawer.hidden; }
+  function open() {
+    clearTimeout(timer);
+    drawer.hidden = false;
+    document.documentElement.classList.add('drawer-open');
+    opener.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { drawer.classList.add('is-open'); }); });
+    drawer.querySelector('.drawer-close').focus();
+  }
+  function close(returnFocus) {
+    if (!isOpen()) return;
+    drawer.classList.remove('is-open');
+    opener.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('drawer-open');
+    timer = setTimeout(function () { drawer.hidden = true; }, 260);
+    if (returnFocus !== false) opener.focus();
+  }
+  opener.addEventListener('click', function () { if (isOpen()) { close(); } else { open(); } });
+  drawer.addEventListener('click', function (e) {
+    if (e.target.closest('[data-drawer-close]')) { close(); return; }
+    if (e.target.closest('a[href]')) { close(false); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen()) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    var items = panel.querySelectorAll('a[href], button');
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (!panel.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  });
+  var wide = window.matchMedia('(min-width: 900px)');
+  var onWide = function () { if (wide.matches) close(false); };
+  if (wide.addEventListener) { wide.addEventListener('change', onWide); } else if (wide.addListener) { wide.addListener(onWide); }
+})();</script><main id="top"><section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow">Sourdough · pastries · coffee</p><h1>Bread baked before the street wakes up.</h1><div class="lead"><p>A small neighbourhood bakery. Sourdough, buns and coffee, six days a week.</p></div><p class="hero-buttons"><a class="btn btn-dark" href="#bakes">See today’s bakes</a> <a class="btn btn-light" href="#visit">Find us</a></p></div><div class="hero-art"><div class="art art-hero" role="img" aria-label="Drawing of a loaf of bread"><span class="loaf"></span></div><p class="hero-badge">Out of the oven 7:00</p></div></div></section><section class="bakes" id="bakes"><div class="wrap"><h2>Today’s bakes</h2><p class="section-intro">Baked in small batches. When a tray is gone, it’s gone.</p><ul class="cards"><li class="card"><div class="art art-loaf" aria-hidden="true"><span></span></div><div class="card-body"><h3>Country sourdough <span class="price">$8.00</span></h3><p>36-hour dough, dark crust.</p></div></li><li class="card"><div class="art art-bun" aria-hidden="true"><span></span></div><div class="card-body"><h3>Cardamom bun <span class="price">$4.50</span></h3><p>Knotted, brushed with syrup.</p></div></li><li class="card"><div class="art art-croissant" aria-hidden="true"><span></span></div><div class="card-body"><h3>Almond croissant <span class="price">$5.00</span></h3><p>Twice baked, filled overnight.</p></div></li><li class="card"><div class="art art-cake" aria-hidden="true"><span></span></div><div class="card-body"><h3>Lemon slice <span class="price">$6.50</span></h3><p>Olive oil sponge, sharp glaze.</p></div></li></ul></div></section><section class="order" id="order"><div class="wrap"><div class="order-box"><div><h2>Order by 6 pm, pick up tomorrow</h2><p>Whole loaves and boxes of six. Pay when you collect.</p></div><a class="btn btn-light" href="#visit">Send an order</a></div></div></section><section class="visit" id="visit"><div class="wrap visit-grid"><div><h2>Visit</h2><p class="address">12 Harbour Lane (demo address)</p></div><dl class="hours"><div><dt>Tue – Fri</dt><dd>7:00 – 15:00</dd></div><div><dt>Sat – Sun</dt><dd>8:00 – 14:00</dd></div><div><dt>Mon</dt><dd>Closed</dd></div></dl></div></section></main><footer class="site-footer"><div class="wrap"><p>Harbour Lane Bakery is a fictional business made for a demo.</p></div></footer></body></html>
