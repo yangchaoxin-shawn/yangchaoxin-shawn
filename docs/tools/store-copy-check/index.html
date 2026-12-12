@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Paste visible store text and spot leftover writing instructions, size conversion mistakes and conflicting delivery amounts. No account, no uploads.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Store copy check · Shawn Yang</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#163e35;font:16px/1.51 system-ui,sans-serif}
+main{margin:auto;width:min(1140px,91vw);padding:26px 0}header,footer,.bar,.actions,aside{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #c3cdc1;padding-bottom:19px}b.brand{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:-.6px}
+.brand i{display:inline-grid;place-items:center;transform:rotate(-9deg);width:34px;height:34px;background:#174c3f;color:#dcff90;border-radius:7px;font-style:normal;font-size:23px}
+small,footer{font-size:13px;color:#4b655c}h1{font:normal clamp(37px,5.3vw,69px)/1.08 Georgia,serif;letter-spacing:-.042em;margin:34px 0 13px}
+p{margin:0} .intro{max-width:760px;color:#486257;font-size:17px}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0 17px}section{background:#fffefa;border:1px solid #c6d2c8;border-radius:14px;min-width:0;padding:22px}
+.bar{min-height:35px}h2,label{margin:0;font-size:18px;font-weight:670;letter-spacing:-.5px}
+button,.cta{font:600 14px/1.3 system-ui,sans-serif;cursor:pointer;border:0;background:#1e5243;color:white;padding:13px 18px;border-radius:7px;display:inline-block;text-decoration:none}
+button[hidden]{display:none}button:hover,.cta:hover{background:#0d382d}button.link{background:none;color:#215e4f;padding:7px 1px;text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #bd591f;outline-offset:4px}
+textarea{font:16px/1.56 system-ui,sans-serif;display:block;color:#193e34;width:100%;resize:vertical;min-height:248px;margin:16px 0;border:1px solid #95ad9f;background:#fdfdf7;border-radius:7px;padding:15px}
+.actions{justify-content:flex-start}.actions small{margin-left:auto;font-variant-numeric:tabular-nums}
+#out{max-height:309px;overflow:auto;overflow-wrap:anywhere;padding-right:6px;margin-top:16px}
+#out p.blank{min-height:232px;display:grid;place-items:center;color:#54695f;padding:22px;border:1px dashed #b5c7ba;border-radius:9px;background:#f5f8f0;text-align:center}
+article{border-top:1px solid #dbe4dc;padding:14px 0}article:first-child{padding-top:0;border:0}
+article b{color:#87500b;font-size:13px;display:block;margin-bottom:6px}q{font-weight:600}article p{color:#4a6058;font-size:14px;margin-top:4px}
+.disclaimer{color:#4f675e;font-size:14px;margin-bottom:27px}aside{background:#183f36;color:#fffefb;border-radius:13px;padding:24px 26px;gap:20px}aside div{max-width:705px}aside p{color:#d9e6dc;font-size:15px;margin-top:6px}.cta{background:#daf4a2;color:#163e35}.cta:hover{background:#edfbbb}
+footer{padding:22px 0}footer a{color:inherit}
+@media(max-width:790px){.work{grid-template-columns:1fr}.intro{font-size:16px}section,aside{padding:18px}textarea{min-height:190px}#out{max-height:none}#out p.blank{min-height:99px}h1{margin-top:24px}.actions small{margin-left:0}.bar{gap:7px}}
+</style>
+</head>
+<body>
+<main>
+<header><b class="brand"><i aria-hidden="true">✓</i> Store copy check</b><small>Runs on your device · No sign-up</small></header>
+<h1>Catch it before your shoppers do.</h1>
+<p class="intro">Paste the English text shoppers see on a product page. Include the banner and delivery policy to check free shipping thresholds and Christmas delivery wording.</p>
+<div class="work">
+<section>
+<div class="bar"><label for="copy">Store text</label><button type="button" id="sample" class="link">Try an example</button></div>
+<textarea maxlength="24000" id="copy" spellcheck="false" autocomplete="off" placeholder="Paste public copy here. Leave out names, order numbers and private customer details."></textarea>
+<div class="actions"><button type="button" id="go">Check text</button><button type="button" class="link" id="clear">Clear</button><small id="count"></small></div>
+</section>
+<section>
+<div class="bar"><h2 aria-live="polite" id="title">Review list</h2><button type="button" class="link" id="save" hidden>Copy findings</button></div>
+<div id="out" tabindex="0" role="region" aria-label="Checks and suggested changes"></div>
+</section>
+</div>
+<p class="disclaimer">This checks selected wording patterns, placeholders, visible markup, paired size conversions and delivery wording. Undated December cutoffs use your device date during December. Review each match in context. It can miss errors and cannot confirm actual arrival dates or checkout behaviour. Your text stays in this tab.</p>
+<aside><div><h2>Want a second pair of eyes?</h2><p>For US$45, I can compare one public product page with its cart on mobile and desktop. You get annotated screenshots and steps to repeat each check. We agree the scope first. No purchase or admin access required.</p></div>
+<a class="cta" href="mailto:yangchaoxin1221@gmail.com?subject=Product%20page%20review%20enquiry&amp;body=Public%20product%20URL%3A%20%0AExpected%20cart%20contents%20and%20price%3A%20">Ask Shawn about a review ↗</a></aside>
+<footer><span>Built by Chaoxin (Shawn) Yang · Guangzhou</span><a href="https://github.com/yangchaoxin-shawn/yangchaoxin-shawn/blob/main/docs/tools/store-copy-check/index.html">Read the source</a></footer>
+</main>
+<script>
+function audit(raw, today = new Date()) {
+  const s = raw.replace(/\r\n?/g, "\n"), issues = [];
+  function flag(group, at, phrase, tip) {
+    const line = 1 + (s.slice(0, at).match(/\n/g) || []).length;
+    issues.push({group, at, phrase, line, tip});
+  }
+  function find(re, group, tip) {
+    for (const m of s.matchAll(re)) flag(group, m.index, m[0], tip);
+  }
+  find(/\b(?:can|could|would)\s+you(?:\s+please)?\s+(?:rewrite|reword|polish|rephrase|shorten|translate|revise|improve)\b[^\n.!?]{0,68}|(?:^|\n)[ \t]*(?:please\s+)?(?:rewrite|reword|rephrase|revise|polish)\s+(?:this|the|my|our)\b[^\n.!?]{0,60}|\b(?:here['’]s|here is)\s+(?:a|the|your)\s+(?:more\s+)?(?:updated|polished|revised|rewritten|refined|shorter|improved|seo[- ]friendly)\s+(?:product\s+)?(?:description|copy|version)\b|\bas an ai (?:model|language model|assistant)\b/gim,
+       "Editing note", "Check where the customer-facing copy starts. Remove any instructions or draft introduction.");
+  find(/\b(?:lorem ipsum|insert (?:your |the )?(?:brand|product|store|shop) name here|TBD|TODO|FIXME)\b|\{\{[^{}\n]{1,70}\}\}|\[(?:(?:your|insert|enter|add)\s+)?(?:brand|product|store|shop|company|price|description|link|url|image|email|size|colour|color)(?:\s+name)?(?:\s+here)?\]/gi,
+       "Unfilled text", "Check the published page. Replace the placeholder or fix the field that should supply its value.");
+  find(/(?:&(?:nbsp|lt|gt|quot|amp|#39);|<\/?(?:p|br|span|div|li|ul|strong|em|h[1-6])\b[^>\n]{0,80}>|\*\*[^*\n]{1,80}\*\*)/gi,
+       "Visible formatting", "If shoppers see this literally, clean it in the product editor. Paste visible text here, not HTML source.");
+  const pair = /(\d{1,5}(?:\.\d{1,3})?)\s*(cm|mm|inches|inch|in\b|["″])\s*(?:\(|\/|=|≈)\s*(\d{1,5}(?:\.\d{1,3})?)\s*(cm|mm|inches|inch|in\b|["″])/gi;
+  const cm = (n,u) => +n * ({cm:1,mm:.1}[u.toLowerCase()] || 2.54);
+  for (const m of s.matchAll(pair)) {
+    const a=cm(m[1],m[2]), b=cm(m[3],m[4]);
+    if (Math.abs(a-b)>Math.max(0.5,0.05*Math.max(a,b))) flag("Size mismatch", m.index,m[0], "Those values are about "+Number(a.toFixed(2))+" cm and "+Number(b.toFixed(2))+" cm. Check whether both refer to the same dimension.");
+  }
+  const limits=new Map();
+  for (const m of s.matchAll(/\bfree\s+(?:(?:standard|domestic|uk|us|local)\s+)?(?:shipping|delivery|postage)\s+(?:(?:on |for )?(?:(?:all )?(?:orders?|purchases?)\s+)?(?:over|above|from|of|at least|starting at|on)\s*)([£$€])\s*(\d{1,6}(?:\.\d{1,2})?)(?![,\d.]\d)/gi)) {
+    if(!limits.has(m[1])) limits.set(m[1],[]);
+    limits.get(m[1]).push(m);
+  }
+  for (const [currency,list] of limits) {
+    const levels=[...new Set(list.map(m=>Number(m[2])))];
+    if(levels.length>1) for(const m of list) flag("Delivery terms",m.index,m[0],"I found "+levels.slice(0,4).map(n=>currency+n).join(" and ")+". Check region, eligibility and the live checkout rule.");
+  }
+  const promise=/\b(?:get (?:it|yours)|arriv(?:es?|al)|deliver(?:y|ed)) (?:in time for|before|by) (?:Christmas|Xmas)\b/gi;
+  const late=/\b(?:(?:may|might|could) (?:arrive|be delivered) after (?:Christmas|Xmas)|(?:Christmas|Xmas) (?:delivery|arrival) (?:isn't|isn’t|is not|not) guaranteed)\b/gi;
+  const firm=[...s.matchAll(promise)].filter(m=>!/\b(?:not|cannot|can't|won't|unlikely to|may not|might not) $/i.test(s.slice(Math.max(0,m.index-16),m.index)));
+  const uncertain=[...s.matchAll(late)];
+  if (firm.length && uncertain.length) for(const m of [...firm,...uncertain]) flag("Holiday delivery",m.index,m[0],"Compare the banner with the policy. Use one clear estimate for the same destination, stock and service.");
+  for (const m of s.matchAll(/\border\s+by\s+(?:(\d{1,2})(?:st|nd|rd|th)?\s+dec(?:ember)?|dec(?:ember)?\s+(\d{1,2})(?:st|nd|rd|th)?)\b(?![ ,]+\d{4})/gi)) {
+    const day=Number(m[1]||m[2]);
+    if(today.getMonth()===11 && day>=1 && day<today.getDate()) flag("Check the cutoff",m.index,m[0],"This date has passed in December on this device. Check the year and time zone before changing the offer.");
+  }
+  return issues.sort((a,b)=>a.at-b.at);
+}
+var example = "Free delivery over £70\n\nWalnut desk shelf\nHere’s a polished description for your store.\nMade by [brand name], with room for a keyboard underneath.\nWidth 80 cm (24 inches)\n\nDelivery policy\nFree shipping on orders over £95.";
+// view
+const byId = id => document.getElementById(id), input=byId("copy"), out=byId("out"), save=byId("save");
+function add(parent,tag,text) {const el=document.createElement(tag); el.textContent=text;parent.append(el);return el;}
+function render(check) {
+  const text=input.value,run=check&&text.trim().length>0,items=run?audit(text):[];
+  byId("count").textContent=text.length.toLocaleString("en-US")+" / 24,000";
+  byId("title").textContent=run?items.length+" "+(items.length===1?"item":"items")+" to review":"Review list";
+  out.replaceChildren();save.hidden=!items.length;save.textContent="Copy findings";
+  if(!items.length) add(out,"p",run?"No patterns matched. Check dates, product options and delivery promises by hand.":"See the exact words, line numbers and a suggested check for each match.").className="blank";
+  for(const x of items.slice(0,80)){
+    const row=add(out,"article","");
+    add(row,"b",x.group+" · Line "+x.line);
+    add(row,"q",x.phrase.trim());add(row,"p",x.tip);
+  }
+  if(items.length>80)add(out,"p","First 80 shown. Copy findings to get all matches.");
+  out.scrollTop=0;
+  save.onclick=async()=>{try{await navigator.clipboard.writeText(items.map(x=>x.group+" (line "+x.line+") — "+x.phrase.trim()+"\n"+x.tip).join("\n\n"));save.textContent="Copied";}catch{save.textContent="Select the text to copy";out.focus();}};
+}
+function check(){render(true);if(!input.value.trim()){input.focus();return;}if(matchMedia("(max-width:790px)").matches)out.focus();}
+byId("go").onclick=check;
+byId("sample").onclick=()=>{if(input.value.trim()&&input.value!==example&&!confirm("Replace the current text with the example?"))return;input.value=example;check();};
+byId("clear").onclick=()=>{input.value="";render(false);input.focus();};
+input.oninput=()=>render(false);
+render(false);
+</script>
+</body></html>
